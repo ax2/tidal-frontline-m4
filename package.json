@@ -1,0 +1,31 @@
+{
+  "name": "tidal-frontline",
+  "private": true,
+  "version": "1.0.0",
+  "description": "潮汐前线：海岸堡垒 — 3D 沙滩塔防 (TypeScript + Three.js + Vite). WorkBuddy + MiniMax M4 edition.",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host",
+    "test": "vitest run",
+    "sim": "vitest run tests/sim.test.ts",
+    "typecheck": "tsc --noEmit",
+    "desktop": "node scripts/build-desktop.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@types/three": "^0.170.0",
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8",
+    "playwright": "^1.49.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.5"
+  }
+}

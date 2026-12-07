@@ -1,0 +1,9 @@
+*.log
+.DS_Store
+dist/
+electron-builder.json
+node_modules/
+release-build*/
+release-build/
+release/
+shots/
