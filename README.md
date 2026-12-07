@@ -18,7 +18,7 @@
 
 | 方式 | 命令 / 文件 | 说明 |
 | --- | --- | --- |
-| **Windows 桌面版（免安装）** | [Release 资产 `潮汐前线-海岸堡垒-1.0.0-portable.exe`](https://github.com/ax2/tidal-frontline-m4/releases/latest) | 双击即玩，单文件，内含完整 Chromium 运行时 |
+| **Windows 桌面版（免安装）** | [Release 资产 `tidal-frontline-1.0.0-portable.exe`](https://github.com/ax2/tidal-frontline-m4/releases/latest) | 双击即玩，单文件，内含完整 Chromium 运行时 |
 | 克隆源码 | `git clone https://github.com/ax2/tidal-frontline-m4.git` | — |
 | 本地开发 | `npm install` → `npm run dev` | Vite 热更新，浏览器打开提示的地址 |
 | 生产构建 + 静态访问 | `npm run build` → `npm run serve` | 零依赖静态服务器，默认 `http://localhost:4173/` |

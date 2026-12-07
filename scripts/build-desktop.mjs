@@ -1,7 +1,7 @@
 /**
  * 打包 Windows 桌面版（免安装单文件 exe）。
  * 用法：node scripts/build-desktop.mjs
- * 产物：release/潮汐前线-海岸堡垒-<版本号>-portable.exe
+ * 产物：release/tidal-frontline-<版本号>-portable.exe
  */
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync, existsSync, copyFileSync } from 'node:fs';
@@ -33,11 +33,12 @@ const buildConfig = {
   extraMetadata: { main: 'electron/main.cjs' },
   win: {
     target: [{ target: 'portable', arch: ['x64'] }],
-    artifactName: '潮汐前线-海岸堡垒-${version}-portable.${ext}',
+    // 资产名用 ASCII：GitHub Release 会把非 ASCII 文件名清洗成 "-.-"，导致下载链接不可读
+    artifactName: 'tidal-frontline-${version}-portable.${ext}',
     // 不签名 / 不改写 exe 资源：避免需要管理员权限的 winCodeSign 符号链接
     signAndEditExecutable: false
   },
-  portable: { artifactName: '潮汐前线-海岸堡垒-${version}-portable.${ext}' },
+  portable: { artifactName: 'tidal-frontline-${version}-portable.${ext}' },
   compression: 'maximum'
 };
 writeFileSync(path.join(root, 'electron-builder.json'), JSON.stringify(buildConfig, null, 2) + '\n');
@@ -45,7 +46,7 @@ writeFileSync(path.join(root, 'electron-builder.json'), JSON.stringify(buildConf
 // 3) 打包
 run('npx', ['electron-builder', '--win', '--x64', '--config', 'electron-builder.json']);
 
-const built = path.join(root, outDir, `潮汐前线-海岸堡垒-${pkg.version}-portable.exe`);
+const built = path.join(root, outDir, `tidal-frontline-${pkg.version}-portable.exe`);
 if (!existsSync(built)) {
   console.error('未找到预期的产物：' + built);
   process.exit(1);
